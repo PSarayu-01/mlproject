@@ -1,6 +1,32 @@
 import { create } from 'zustand';
 import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { authApi } from '../services/api';
+
+// Storage adapter for cross-platform compatibility
+const storage = {
+  getItem: async (key: string): Promise<string | null> => {
+    if (Platform.OS === 'web') {
+      return AsyncStorage.getItem(key);
+    }
+    return SecureStore.getItemAsync(key);
+  },
+  setItem: async (key: string, value: string): Promise<void> => {
+    if (Platform.OS === 'web') {
+      await AsyncStorage.setItem(key, value);
+    } else {
+      await SecureStore.setItemAsync(key, value);
+    }
+  },
+  deleteItem: async (key: string): Promise<void> => {
+    if (Platform.OS === 'web') {
+      await AsyncStorage.removeItem(key);
+    } else {
+      await SecureStore.deleteItemAsync(key);
+    }
+  },
+};
 
 interface User {
   id: string;
@@ -41,8 +67,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const response = await authApi.login({ email, password, mfa_code: mfaCode });
       const { access_token, refresh_token, user } = response.data;
       
-      await SecureStore.setItemAsync('accessToken', access_token);
-      await SecureStore.setItemAsync('refreshToken', refresh_token);
+      await storage.setItem('accessToken', access_token);
+      await storage.setItem('refreshToken', refresh_token);
       
       set({
         user,
