@@ -193,7 +193,6 @@ class CancerDrugMLPipeline:
             'Logistic Regression': LogisticRegression(
                 max_iter=1000, 
                 random_state=42,
-                multi_class='multinomial',
                 solver='lbfgs',
                 class_weight='balanced'
             ),
@@ -209,8 +208,7 @@ class CancerDrugMLPipeline:
                 max_depth=10,
                 learning_rate=0.1,
                 random_state=42,
-                eval_metric='mlogloss',
-                use_label_encoder=False
+                eval_metric='mlogloss'
             )
         }
         
