@@ -51,6 +51,13 @@ class CancerDrugMLPipeline:
         # Feature engineering
         df = self._feature_engineering(df)
         
+        # Group rare drugs (those with less than 5 samples) into "Other"
+        drug_counts = df['Drug'].value_counts()
+        rare_drugs = drug_counts[drug_counts < 5].index.tolist()
+        df['Drug'] = df['Drug'].apply(lambda x: 'Other' if x in rare_drugs else x)
+        
+        logger.info(f"Unique drugs after grouping rare: {df['Drug'].nunique()}")
+        
         # Encode categorical variables
         df_encoded = self._encode_categorical(df)
         
@@ -63,9 +70,9 @@ class CancerDrugMLPipeline:
         # Normalize features
         X = self.scaler.fit_transform(X)
         
-        # Train-test split
+        # Train-test split (without stratify to handle imbalanced classes)
         X_train, X_test, y_train, y_test = train_test_split(
-            X, y, test_size=0.2, random_state=42, stratify=y
+            X, y, test_size=0.2, random_state=42
         )
         
         logger.info(f"Training samples: {len(X_train)}, Test samples: {len(X_test)}")
