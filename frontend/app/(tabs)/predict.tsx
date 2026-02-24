@@ -264,13 +264,35 @@ export default function PredictScreen() {
           </Text>
         </View>
       ) : (
-        <>
-          <FlatList
-            data={patients}
-            renderItem={renderPatientItem}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={styles.list}
-          />
+        <View style={styles.contentContainer}>
+          <ScrollView 
+            style={styles.patientList}
+            contentContainerStyle={styles.patientListContent}
+            showsVerticalScrollIndicator={false}
+          >
+            {patients.map((item) => (
+              <TouchableOpacity
+                key={item.id}
+                style={[
+                  styles.patientCard,
+                  selectedPatient?.id === item.id && styles.patientCardSelected,
+                ]}
+                onPress={() => setSelectedPatient(item)}
+                activeOpacity={0.7}
+              >
+                <View style={styles.patientInfo}>
+                  <Text style={styles.patientName}>{item.name}</Text>
+                  <Text style={styles.patientDetails}>
+                    {item.age} yrs • {item.sex}
+                  </Text>
+                  <Text style={styles.patientDiagnosis}>{item.diagnosis}</Text>
+                </View>
+                {selectedPatient?.id === item.id && (
+                  <Ionicons name="checkmark-circle" size={24} color="#6366F1" />
+                )}
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
 
           <View style={styles.footer}>
             <Button
@@ -282,7 +304,7 @@ export default function PredictScreen() {
               style={styles.predictButton}
             />
           </View>
-        </>
+        </View>
       )}
     </SafeAreaView>
   );
