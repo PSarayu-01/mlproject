@@ -97,8 +97,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
   
   logout: async () => {
-    await SecureStore.deleteItemAsync('accessToken');
-    await SecureStore.deleteItemAsync('refreshToken');
+    await storage.deleteItem('accessToken');
+    await storage.deleteItem('refreshToken');
     set({
       user: null,
       isAuthenticated: false,
@@ -111,7 +111,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   
   loadUser: async () => {
     try {
-      const token = await SecureStore.getItemAsync('accessToken');
+      const token = await storage.getItem('accessToken');
       if (!token) {
         set({ isLoading: false });
         return;
@@ -124,8 +124,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         isLoading: false,
       });
     } catch (error) {
-      await SecureStore.deleteItemAsync('accessToken');
-      await SecureStore.deleteItemAsync('refreshToken');
+      await storage.deleteItem('accessToken');
+      await storage.deleteItem('refreshToken');
       set({ isLoading: false });
     }
   },
