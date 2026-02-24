@@ -1,0 +1,58 @@
+{
+  "best_model_name": "XGBoost",
+  "feature_columns": [
+    "Age",
+    "Weight",
+    "Height",
+    "BMI",
+    "Pulse_Rate",
+    "Respiratory_Rate",
+    "Systolic_BP",
+    "Diastolic_BP",
+    "Age_Group",
+    "BMI_Category",
+    "Cancer_Category",
+    "Sex_encoded",
+    "Diagnosis_encoded"
+  ],
+  "drug_mapping": {
+    "0": "5-Fluorouracil",
+    "1": "Bicalutamide",
+    "2": "Carboplatin",
+    "3": "Cisplatin",
+    "4": "Cytarabine",
+    "5": "Doxorubicin",
+    "6": "Gemcitabine",
+    "7": "Gemitabine ",
+    "8": "Other",
+    "9": "Paclitaxel",
+    "10": "R-CHOP",
+    "11": "Sorafenib",
+    "12": "Sunitinib",
+    "13": "Tamoxifen",
+    "14": "Temozolomide"
+  },
+  "model_metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.54,
+      "precision": 0.6006113608393744,
+      "recall": 0.54,
+      "f1_score": 0.5529509894155545,
+      "roc_auc": 0.0
+    },
+    "Random Forest": {
+      "accuracy": 0.815,
+      "precision": 0.8492171717171718,
+      "recall": 0.815,
+      "f1_score": 0.7852251919048036,
+      "roc_auc": 0.0
+    },
+    "XGBoost": {
+      "accuracy": 0.83,
+      "precision": 0.8061011053935582,
+      "recall": 0.83,
+      "f1_score": 0.8096596341904584,
+      "roc_auc": 0.0
+    }
+  }
+}
