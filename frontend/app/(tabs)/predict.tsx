@@ -328,7 +328,13 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     marginTop: 4,
   },
-  list: {
+  contentContainer: {
+    flex: 1,
+  },
+  patientList: {
+    flex: 1,
+  },
+  patientListContent: {
     paddingHorizontal: 20,
     paddingBottom: 100,
   },
